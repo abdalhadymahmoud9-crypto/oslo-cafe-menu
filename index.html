@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F5C3A">
+<title>OSLO Cafe &amp; PlayStation — المنيو</title>
+<meta name="description" content="منيو OSLO Cafe &amp; PlayStation — عروض الافتتاح، مشروبات وحلويات ومطعم، دمنهور.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OSLO Cafe &amp; PlayStation — المنيو">
+<meta property="og:title" content="OSLO Cafe &amp; PlayStation — المنيو">
+<meta property="og:description" content="منيو OSLO Cafe &amp; PlayStation — عروض الافتتاح، مشروبات وحلويات ومطعم، دمنهور.">
+<meta property="og:url" content="https://abdalhadymahmoud9-crypto.github.io/oslo-cafe-menu/">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OSLO Cafe &amp; PlayStation — المنيو">
+<meta name="twitter:description" content="منيو OSLO Cafe &amp; PlayStation — عروض الافتتاح، مشروبات وحلويات ومطعم، دمنهور.">
+<link rel="preload" href="kufi-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="kufi-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:'Kufi';src:url('kufi-arabic-700.woff2') format('woff2');font-weight:700;font-display:swap;
+    unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC;}
+  @font-face{font-family:'Kufi';src:url('kufi-latin-700.woff2') format('woff2');font-weight:700;font-display:swap;
+    unicode-range:U+0000-00FF,U+2000-206F,U+20AC;}
+  :root{--ground:#F4F2EA;--ink:#171C18;--muted:#6C756E;--accent:#1F5C3A;--accent-d:#143F27;
+    --disp:'Kufi','Noto Kufi Arabic',Tahoma,sans-serif;
+    --body:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif;}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--ground);scroll-behavior:smooth}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:900px;margin:0 auto;padding-inline:14px}
+  h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0}
+
+  /* hero */
+  .hero-img{position:relative;height:clamp(200px,50vw,320px);overflow:hidden;background:#d9d1c6}
+  .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.28))}
+  .hero-card{position:relative;z-index:2;max-width:900px;margin:16px auto 0;padding:0 14px}
+  .hero-in{background:var(--accent);color:#fff;border-radius:28px;padding:22px 20px 20px;
+    box-shadow:0 18px 40px rgba(0,0,0,.16)}
+  .hero-top{display:flex;align-items:center;gap:13px}
+  .logo{width:58px;height:58px;flex:0 0 auto;border-radius:50%;background:#fff;object-fit:contain;padding:6px}
+  .logo-txt{display:flex;align-items:center;justify-content:center;font-family:var(--disp);
+    color:var(--accent);font-size:20px}
+  .hero .kicker{font-size:11px;letter-spacing:.34em;text-transform:lowercase;opacity:.7;margin:0 0 2px}
+  .hero h1{font-size:clamp(25px,7vw,34px);line-height:1.2}
+  .hero .line{margin:5px 0 0;font-size:13px;opacity:.94;line-height:1.7}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:14px;font-size:12.5px;opacity:.9}
+  .btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#fff;color:var(--accent);
+    text-decoration:none;font-weight:700;font-size:14.5px;padding:13px 20px;border-radius:999px}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+
+  /* chips */
+  .cats{position:sticky;top:0;z-index:20;background:linear-gradient(var(--ground) 72%,rgba(245,241,232,0));
+    padding:12px 0 9px}
+  .cats-in{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;max-width:900px;margin:0 auto;padding-inline:14px}
+  .cats-in::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:0;background:rgba(27,23,18,.07);color:var(--ink);font-family:var(--body);
+    font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;cursor:pointer}
+  .chip.on{background:var(--accent);color:#fff}
+
+  main{padding:2px 0 0}
+  .sect{border-radius:28px;padding:22px 18px 10px;margin:14px auto;max-width:900px}
+  .sect.t0{background:#2B211C;color:#F8EFE2}
+  .sect.t1{background:#E7F0EB;color:#12241D}
+  .sect.t2{background:#F7E8D3;color:#2A1D10}
+  .sect.t3{background:#EFE6F5;color:#241A2C}
+  .sect.t4{background:#FBE9E4;color:#2C1A15}
+  .shead{padding-bottom:14px}
+  .eyebrow{display:flex;align-items:center;gap:6px;font-family:var(--disp);font-size:12.5px;
+    letter-spacing:.06em;color:var(--accent)}
+  .sect.t0 .eyebrow{color:#E9C89A}
+  .sect.t1 .eyebrow,.sect.t2 .eyebrow,.sect.t3 .eyebrow,.sect.t4 .eyebrow{color:var(--accent-d)}
+  .eyebrow .sep{opacity:.6}
+  .shead h2{font-size:clamp(24px,6.6vw,32px);line-height:1.25;margin-top:4px}
+  .ssub{margin:5px 0 0;font-size:12.5px;opacity:.62}
+  .cards{list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .card{border-radius:18px;overflow:hidden;background:color-mix(in srgb,currentColor 6%,transparent)}
+  .ph{position:relative;aspect-ratio:1/1;background:#ddd8cf;overflow:hidden}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph-empty{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+  .ph-nm{font-family:var(--disp);font-size:14px;opacity:.5;padding:10px;text-align:center}
+  .tag{position:absolute;inset-inline-end:7px;top:7px;background:rgba(0,0,0,.52);color:#fff;font-size:9.5px;
+    padding:3px 7px;border-radius:999px;backdrop-filter:blur(2px)}
+  .pb{position:absolute;inset-inline-end:7px;bottom:7px;background:#fff;color:#1B1410;font-weight:800;
+    font-size:12.5px;padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+  .pb i{font-style:normal;font-size:9.5px;opacity:.6;margin-inline-start:2px}
+  .cbody{padding:9px 11px 12px;display:flex;flex-direction:column;gap:2px}
+  .cbody .nm{font-size:13.5px;font-weight:700;line-height:1.35}
+  .cbody .desc{font-size:10.5px;opacity:.62;margin:0;line-height:1.5}
+  .rows{list-style:none;margin:0;padding:0}
+  .row{display:flex;align-items:baseline;gap:8px;padding:13px 0;border-bottom:1px solid;
+    border-color:color-mix(in srgb,currentColor 12%,transparent)}
+  .row:last-child{border-bottom:0}
+  .rl{display:flex;flex-direction:column;min-width:0}
+  .row .nm{font-weight:700;font-size:15px}
+  .row .desc{font-size:11.5px;opacity:.6;margin-top:2px}
+  .row .note{font-size:10.5px;opacity:.75;margin-top:3px;color:var(--accent-d)}
+  .dots{flex:1 1 auto;border-bottom:1px dotted;border-color:color-mix(in srgb,currentColor 32%,transparent);
+    transform:translateY(-4px);min-width:14px}
+  .price{font-weight:700;font-size:14.5px;white-space:nowrap;display:inline-flex;align-items:baseline;gap:3px}
+  .price i{font-style:normal;font-size:10.5px;opacity:.65}
+  .price.wa{font-size:12px;opacity:.75;font-weight:700}
+
+  .foot{padding:24px 14px 112px;font-size:12.5px;color:var(--muted);line-height:2}
+  .foot b{display:block;font-family:var(--disp);color:var(--ink);font-size:16px;margin-bottom:4px}
+  .foot span{margin-inline-end:10px}
+  .foot a{color:var(--accent);font-weight:700;text-decoration:none}
+  .draft{font-size:11px;color:var(--muted);padding:0 18px 16px;text-align:center;line-height:1.8}
+
+  .bar{position:fixed;inset-inline:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(245,241,232,0),var(--ground) 42%)}
+  .bar a{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:#fff;
+    text-decoration:none;font-weight:700;font-size:15.5px;padding:15px;border-radius:18px;
+    box-shadow:0 10px 26px rgba(0,0,0,.18)}
+  .bar svg{width:20px;height:20px;fill:currentColor}
+  @media(min-width:760px){
+    .bar{display:none}.foot{padding-bottom:34px}
+    .cards{grid-template-columns:repeat(4,1fr)}
+    .sect{padding:26px 24px 14px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  
+  <div class="hero-card"><div class="hero-in">
+    <div class="hero-top">
+      <img class="logo" src="logo.webp" alt="OSLO Cafe &amp; PlayStation">
+      <div><p class="kicker">menu</p><h1>OSLO Cafe &amp; PlayStation</h1><p class="line">كافيه ومطعم وبلايستيشن وسينما روم في دمنهور.</p></div>
+    </div>
+    <div class="meta"><span>دمنهور — الشارع الجديد، خلف مغسلة بطيشة</span><span>بلايستيشن وسينما روم</span><span>توصيل ودليفري</span></div>
+    <a class="btn" href="https://wa.me/201001284351"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.8 2.1.8 2.6.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2z"/></svg> اطلب على واتساب</a>
+  </div></div>
+</header>
+<nav class="cats" aria-label="أقسام المنيو"><div class="cats-in">
+  <button class="chip on" data-i="*">الكل</button><button class="chip" data-i="1">عروض الافتتاح</button><button class="chip" data-i="2">المطعم</button><button class="chip" data-i="3">الكافيه</button><button class="chip" data-i="4">بلايستيشن وسينما</button>
+</div></nav>
+<main>
+    <section class="sect t0" id="s1"><header class="shead"><div class="eyebrow"><span class="num">٠١</span><span class="sep">·</span><span class="elab">عرض</span></div><h2>عروض الافتتاح</h2><p class="ssub">أسعار من بوسترات الصفحة</p></header><ul class="cards"><li class="card"><div class="ph"><img src="p/waffle.webp" alt="وافل + موهيتو أو سموذي" loading="lazy"><span class="tag">صورة توضيحية</span><span class="pb">٦٩<i>ج.م</i></span></div><div class="cbody"><span class="nm">وافل + موهيتو أو سموذي</span><span class="desc">عرض الصيف من صفحتهم</span></div></li><li class="card"><div class="ph"><img src="p/burger.webp" alt="دونات + برجر + سموذي" loading="lazy"><span class="tag">صورة توضيحية</span><span class="pb">٩٩<i>ج.م</i></span></div><div class="cbody"><span class="nm">دونات + برجر + سموذي</span><span class="desc">عرض الصيف من صفحتهم</span></div></li></ul><ul class="rows"><li class="row"><div class="rl"><span class="nm">٢ نسكافيه + ٢ باستا + ٢ سموذي</span><span class="desc">عرض الصيف من صفحتهم</span></div><span class="dots"></span><span class="price">١٩٩<i>ج.م</i></span></li><li class="row"><div class="rl"><span class="nm">دونات مجاناً مع أي مشروب</span><span class="desc">عرض من صفحتهم</span></div><span class="dots"></span><span class="price wa">السعر على واتساب</span></li></ul></section><section class="sect t2" id="s2"><header class="shead"><div class="eyebrow"><span class="num">٠٢</span><span class="sep">·</span><span class="elab">مطعم</span></div><h2>المطعم</h2><p class="ssub">أكل ومشروبات من مطبخ OSLO</p></header><ul class="cards"><li class="card"><div class="ph"><img src="p/pasta.webp" alt="باستا" loading="lazy"><span class="tag">صورة توضيحية</span></div><div class="cbody"><span class="nm">باستا</span><span class="desc">باستا بالصوص</span></div></li></ul><ul class="rows"><li class="row"><div class="rl"><span class="nm">برجر</span><span class="desc">برجر مع البطاطس</span></div><span class="dots"></span><span class="price wa">السعر على واتساب</span></li></ul></section><section class="sect t1" id="s3"><header class="shead"><div class="eyebrow"><span class="num">٠٣</span><span class="sep">·</span><span class="elab">كافيه</span></div><h2>الكافيه</h2><p class="ssub">قهوة ومشروبات باردة</p></header><ul class="cards"><li class="card"><div class="ph"><img src="p/lemon_mint.webp" alt="موهيتو" loading="lazy"><span class="tag">صورة توضيحية</span></div><div class="cbody"><span class="nm">موهيتو</span><span class="desc">نعناع وليمون</span></div></li><li class="card"><div class="ph"><img src="p/cappuccino.webp" alt="نسكافيه" loading="lazy"><span class="tag">صورة توضيحية</span></div><div class="cbody"><span class="nm">نسكافيه</span><span class="desc">نسكافيه بالحليب</span></div></li></ul><ul class="rows"><li class="row"><div class="rl"><span class="nm">سموذي</span><span class="desc">سموذي فواكه</span></div><span class="dots"></span><span class="price wa">السعر على واتساب</span></li></ul></section><section class="sect t3" id="s4"><header class="shead"><div class="eyebrow"><span class="num">٠٤</span><span class="sep">·</span><span class="elab">لعب</span></div><h2>بلايستيشن وسينما</h2><p class="ssub">غرف بلايستيشن وسينما روم</p></header><ul class="rows"><li class="row"><div class="rl"><span class="nm">بلايستيشن</span><span class="desc">غرفة بلايستيشن بالساعة</span></div><span class="dots"></span><span class="price wa">السعر على واتساب</span></li><li class="row"><div class="rl"><span class="nm">سينما روم</span><span class="desc">غرفة سينما للحجز</span></div><span class="dots"></span><span class="price wa">السعر على واتساب</span></li></ul></section>
+</main>
+<p class="draft">الأسعار المكتوبة دي أسعار عروض صفحة OSLO نفسها — سعر مبدئي، بيتأكد من الفرع. باقي الأصناف على واتساب.</p>
+<footer class="foot wrap"><b>OSLO Cafe &amp; PlayStation</b><span>دمنهور — الشارع الجديد، خلف مغسلة بطيشة</span><span>بلايستيشن وسينما روم</span><span>توصيل ودليفري</span><br>واتساب وتليفون: <a href="https://wa.me/201001284351">01001284351</a></footer>
+<div class="bar"><a href="https://wa.me/201001284351"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.8 2.1.8 2.6.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2z"/></svg> اطلب على واتساب</a></div>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip')),
+      secs=[].slice.call(document.querySelectorAll('.sect'));
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('on')}); c.classList.add('on');
+      var k=c.getAttribute('data-i');
+      secs.forEach(function(s,i){ s.style.display=(k==='*'||String(i+1)===k)?'':'none'; });
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
