@@ -1,161 +1,957 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  قالب منيو أوردر (بحث + سلة + أحجام وإضافات + طلب على واتساب)
+  - سلة + أحجام + إضافات + ملاحظات صنف
+  - داخل المكان (اختيار ترابيزة) أو توصيل/تيك أواي
+  - معاينة الرسالة ونسخها، والإرسال على واتساب المطعم
+  طريقة الاستخدام: افتح الملف، عدّل SITE وCATEGORIES وMENU_ITEMS في الـscript،
+  وبعدين ارفعه كـ index.html في ريبو المطعم (GitHub Pages).
+-->
+
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1F5C3A">
-<title>OSLO Cafe &amp; PlayStation — المنيو</title>
-<meta name="description" content="منيو OSLO Cafe &amp; PlayStation — عروض الافتتاح، مشروبات وحلويات ومطعم، دمنهور.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="OSLO Cafe &amp; PlayStation — المنيو">
-<meta property="og:title" content="OSLO Cafe &amp; PlayStation — المنيو">
-<meta property="og:description" content="منيو OSLO Cafe &amp; PlayStation — عروض الافتتاح، مشروبات وحلويات ومطعم، دمنهور.">
-<meta property="og:url" content="https://abdalhadymahmoud9-crypto.github.io/oslo-cafe-menu/">
-<meta property="og:locale" content="ar_EG">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="OSLO Cafe &amp; PlayStation — المنيو">
-<meta name="twitter:description" content="منيو OSLO Cafe &amp; PlayStation — عروض الافتتاح، مشروبات وحلويات ومطعم، دمنهور.">
-<link rel="preload" href="kufi-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="kufi-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="منيو OSLO Cafe & PlayStation: قهوة ومشروبات ومطعم وحلويات وبلايستيشن، دمنهور، والأوردر بيوصل على واتساب 01001284351.">
+<title id="pageTitle">OSLO Cafe & PlayStation | اطلب من الموبايل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @font-face{font-family:'Kufi';src:url('kufi-arabic-700.woff2') format('woff2');font-weight:700;font-display:swap;
-    unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC;}
-  @font-face{font-family:'Kufi';src:url('kufi-latin-700.woff2') format('woff2');font-weight:700;font-display:swap;
-    unicode-range:U+0000-00FF,U+2000-206F,U+20AC;}
-  :root{--ground:#F4F2EA;--ink:#171C18;--muted:#6C756E;--accent:#1F5C3A;--accent-d:#143F27;
-    --disp:'Kufi','Noto Kufi Arabic',Tahoma,sans-serif;
-    --body:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif;}
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;background:var(--ground);scroll-behavior:smooth}
-  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);
-    -webkit-font-smoothing:antialiased;overflow-x:hidden}
-  .wrap{max-width:900px;margin:0 auto;padding-inline:14px}
-  h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0}
+:root {
+  --paper: #FBFAF7;
+  --ink: #26201B;
+  --ink-2: #6B635B;
+  --line: #E7E2DA;
+  --fill: #F2EEE8;
+  --brand: #1F5C3A;
+  --wa: #1F8F4C;
+  --danger: #B3261E;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+}
 
-  /* hero */
-  .hero-img{position:relative;height:clamp(200px,50vw,320px);overflow:hidden;background:#d9d1c6}
-  .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
-  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.28))}
-  .hero-card{position:relative;z-index:2;max-width:900px;margin:16px auto 0;padding:0 14px}
-  .hero-in{background:var(--accent);color:#fff;border-radius:28px;padding:22px 20px 20px;
-    box-shadow:0 18px 40px rgba(0,0,0,.16)}
-  .hero-top{display:flex;align-items:center;gap:13px}
-  .logo{width:58px;height:58px;flex:0 0 auto;border-radius:50%;background:#fff;object-fit:contain;padding:6px}
-  .logo-txt{display:flex;align-items:center;justify-content:center;font-family:var(--disp);
-    color:var(--accent);font-size:20px}
-  .hero .kicker{font-size:11px;letter-spacing:.34em;text-transform:lowercase;opacity:.7;margin:0 0 2px}
-  .hero h1{font-size:clamp(25px,7vw,34px);line-height:1.2}
-  .hero .line{margin:5px 0 0;font-size:13px;opacity:.94;line-height:1.7}
-  .hero .meta{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:14px;font-size:12.5px;opacity:.9}
-  .btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#fff;color:var(--accent);
-    text-decoration:none;font-weight:700;font-size:14.5px;padding:13px 20px;border-radius:999px}
-  .btn svg{width:18px;height:18px;fill:currentColor}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-padding-top: 130px; }
+html.lock { overflow: hidden; }
 
-  /* chips */
-  .cats{position:sticky;top:0;z-index:20;background:linear-gradient(var(--ground) 72%,rgba(245,241,232,0));
-    padding:12px 0 9px}
-  .cats-in{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;max-width:900px;margin:0 auto;padding-inline:14px}
-  .cats-in::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto;border:0;background:rgba(27,23,18,.07);color:var(--ink);font-family:var(--body);
-    font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;cursor:pointer}
-  .chip.on{background:var(--accent);color:#fff}
+body {
+  margin: 0;
+  background: #E9E5DE;
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
 
-  main{padding:2px 0 0}
-  .sect{border-radius:28px;padding:22px 18px 10px;margin:14px auto;max-width:900px}
-  .sect.t0{background:#2B211C;color:#F8EFE2}
-  .sect.t1{background:#E7F0EB;color:#12241D}
-  .sect.t2{background:#F7E8D3;color:#2A1D10}
-  .sect.t3{background:#EFE6F5;color:#241A2C}
-  .sect.t4{background:#FBE9E4;color:#2C1A15}
-  .shead{padding-bottom:14px}
-  .eyebrow{display:flex;align-items:center;gap:6px;font-family:var(--disp);font-size:12.5px;
-    letter-spacing:.06em;color:var(--accent)}
-  .sect.t0 .eyebrow{color:#E9C89A}
-  .sect.t1 .eyebrow,.sect.t2 .eyebrow,.sect.t3 .eyebrow,.sect.t4 .eyebrow{color:var(--accent-d)}
-  .eyebrow .sep{opacity:.6}
-  .shead h2{font-size:clamp(24px,6.6vw,32px);line-height:1.25;margin-top:4px}
-  .ssub{margin:5px 0 0;font-size:12.5px;opacity:.62}
-  .cards{list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .card{border-radius:18px;overflow:hidden;background:color-mix(in srgb,currentColor 6%,transparent)}
-  .ph{position:relative;aspect-ratio:1/1;background:#ddd8cf;overflow:hidden}
-  .ph img{width:100%;height:100%;object-fit:cover;display:block}
-  .ph-empty{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,currentColor 9%,transparent)}
-  .ph-nm{font-family:var(--disp);font-size:14px;opacity:.5;padding:10px;text-align:center}
-  .tag{position:absolute;inset-inline-end:7px;top:7px;background:rgba(0,0,0,.52);color:#fff;font-size:9.5px;
-    padding:3px 7px;border-radius:999px;backdrop-filter:blur(2px)}
-  .pb{position:absolute;inset-inline-end:7px;bottom:7px;background:#fff;color:#1B1410;font-weight:800;
-    font-size:12.5px;padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.28)}
-  .pb i{font-style:normal;font-size:9.5px;opacity:.6;margin-inline-start:2px}
-  .cbody{padding:9px 11px 12px;display:flex;flex-direction:column;gap:2px}
-  .cbody .nm{font-size:13.5px;font-weight:700;line-height:1.35}
-  .cbody .desc{font-size:10.5px;opacity:.62;margin:0;line-height:1.5}
-  .rows{list-style:none;margin:0;padding:0}
-  .row{display:flex;align-items:baseline;gap:8px;padding:13px 0;border-bottom:1px solid;
-    border-color:color-mix(in srgb,currentColor 12%,transparent)}
-  .row:last-child{border-bottom:0}
-  .rl{display:flex;flex-direction:column;min-width:0}
-  .row .nm{font-weight:700;font-size:15px}
-  .row .desc{font-size:11.5px;opacity:.6;margin-top:2px}
-  .row .note{font-size:10.5px;opacity:.75;margin-top:3px;color:var(--accent-d)}
-  .dots{flex:1 1 auto;border-bottom:1px dotted;border-color:color-mix(in srgb,currentColor 32%,transparent);
-    transform:translateY(-4px);min-width:14px}
-  .price{font-weight:700;font-size:14.5px;white-space:nowrap;display:inline-flex;align-items:baseline;gap:3px}
-  .price i{font-style:normal;font-size:10.5px;opacity:.65}
-  .price.wa{font-size:12px;opacity:.75;font-weight:700}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+.hidden { display: none !important; }
 
-  .foot{padding:24px 14px 112px;font-size:12.5px;color:var(--muted);line-height:2}
-  .foot b{display:block;font-family:var(--disp);color:var(--ink);font-size:16px;margin-bottom:4px}
-  .foot span{margin-inline-end:10px}
-  .foot a{color:var(--accent);font-weight:700;text-decoration:none}
-  .draft{font-size:11px;color:var(--muted);padding:0 18px 16px;text-align:center;line-height:1.8}
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
-  .bar{position:fixed;inset-inline:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg,rgba(245,241,232,0),var(--ground) 42%)}
-  .bar a{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:#fff;
-    text-decoration:none;font-weight:700;font-size:15.5px;padding:15px;border-radius:18px;
-    box-shadow:0 10px 26px rgba(0,0,0,.18)}
-  .bar svg{width:20px;height:20px;fill:currentColor}
-  @media(min-width:760px){
-    .bar{display:none}.foot{padding-bottom:34px}
-    .cards{grid-template-columns:repeat(4,1fr)}
-    .sect{padding:26px 24px 14px}
-  }
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin-inline: auto;
+  background: var(--paper);
+  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- Header ---------- */
+.top { padding: 28px 20px 20px; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; }
+.top .sub { margin-top: 4px; color: var(--ink-2); }
+.top .hours { margin-top: 2px; color: var(--ink-2); font-size: 13px; }
+
+.mode {
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin-top: 20px; padding: 3px;
+  background: var(--fill); border-radius: var(--r-md);
+}
+.mode button {
+  padding: 9px 8px; border-radius: 9px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  transition: background .15s, color .15s;
+}
+.mode button[aria-checked="true"] {
+  background: #fff; color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 2px rgba(38,32,27,.12);
+}
+
+.mode-extra {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; font-size: 14px; color: var(--ink-2);
+}
+.select {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: var(--r-sm); padding: 7px 10px; font-size: 14px; font-weight: 500;
+}
+
+/* ---------- Sticky search + tabs ---------- */
+.sticky {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(251,250,247,.96);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.search { position: relative; padding: 12px 20px 4px; }
+.search input {
+  width: 100%; height: 42px;
+  border: 1px solid var(--line); background: #fff; border-radius: var(--r-md);
+  padding-inline: 40px 38px; font-size: 14px;
+}
+.search input::placeholder { color: #9A9188; }
+.search input:focus { outline: none; border-color: var(--brand); }
+.search .ico-search { position: absolute; inset-inline-start: 32px; top: 33px; transform: translateY(-50%); color: var(--ink-2); }
+.search .clear {
+  position: absolute; inset-inline-end: 24px; top: 33px; transform: translateY(-50%);
+  width: 28px; height: 28px; display: grid; place-items: center; color: var(--ink-2);
+}
+
+.tabs { display: flex; gap: 22px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; padding: 10px 0 11px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+}
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--brand); }
+
+/* ---------- Offer ---------- */
+.offer {
+  margin: 20px 20px 0; padding: 16px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.offer-label { font-size: 12px; color: var(--ink-2); }
+.offer h2 { font-size: 15px; font-weight: 600; line-height: 1.5; margin-top: 2px; }
+.offer .price { margin-top: 4px; font-size: 14px; }
+.offer .price strong { font-weight: 700; font-size: 17px; }
+.offer .price s { color: var(--ink-2); margin-inline-start: 8px; font-size: 13px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: var(--r-md);
+  font-size: 15px; font-weight: 600; transition: opacity .15s, background .15s;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { opacity: .92; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { opacity: .92; }
+.btn-line { border: 1px solid var(--line); background: #fff; }
+.btn-line:hover { background: var(--fill); }
+.btn-sm { min-height: 38px; padding: 0 14px; font-size: 14px; flex: none; }
+.btn-block { width: 100%; }
+
+/* ---------- List ---------- */
+.list-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 26px 20px 6px;
+}
+.list-head h2 { font-size: 18px; font-weight: 600; }
+.list-head span { font-size: 13px; color: var(--ink-2); }
+
+.items { padding: 0 20px; }
+.item {
+  display: flex; gap: 14px; padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item-name { text-align: start; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.item-tag { font-size: 12px; color: var(--brand); font-weight: 500; margin-top: 1px; }
+.item-desc {
+  margin-top: 4px; font-size: 13px; color: var(--ink-2); line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.item-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.item-price { font-size: 15px; font-weight: 600; }
+.item-price small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-inline-start: 3px; }
+
+.thumb {
+  flex: none; width: 96px; height: 96px; border-radius: var(--r-md);
+  background: var(--fill); overflow: hidden; display: grid; place-items: center;
+  font-size: 26px; font-weight: 600; color: var(--ink-2);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.round {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+}
+.round:hover { background: var(--fill); }
+.round.fill { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper .n { min-width: 20px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.empty { text-align: center; padding: 56px 20px; color: var(--ink-2); }
+.empty h3 { color: var(--ink); font-size: 16px; font-weight: 600; }
+.empty p { margin: 4px 0 18px; font-size: 14px; }
+
+.foot { margin-top: 24px; padding: 20px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-2); }
+.foot strong { display: block; color: var(--ink); font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.foot .credit { margin-top: 10px; font-size: 12px; }
+
+/* ---------- Cart bar ---------- */
+.cartbar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  max-width: 480px; margin-inline: auto;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--paper) 70%, rgba(251,250,247,0));
+}
+.cartbar button {
+  width: 100%; min-height: 54px; padding: 0 18px;
+  background: var(--brand); color: #fff; border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; box-shadow: 0 4px 14px rgba(38,32,27,.22);
+}
+.cartbar .count {
+  min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px;
+  background: rgba(255,255,255,.18); display: inline-grid; place-items: center;
+  font-size: 13px; margin-inline-end: 10px; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sheets ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(38,32,27,.5);
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: fade .2s ease-out;
+}
+.sheet {
+  width: 100%; max-width: 480px; max-height: 92vh;
+  background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: rise .28s cubic-bezier(.2,.8,.2,1);
+}
+.sheet-scroll { overflow-y: auto; flex: 1; }
+.sheet-foot {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line); background: var(--paper);
+}
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--line);
+}
+.sheet-head h3 { font-size: 18px; font-weight: 600; }
+.sheet-head p { font-size: 13px; color: var(--ink-2); }
+
+.cover { position: relative; height: 190px; background: var(--fill); }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .noimg { height: 100%; display: grid; place-items: center; font-size: 44px; font-weight: 600; color: var(--ink-2); }
+.cover .close {
+  position: absolute; top: 12px; inset-inline-start: 12px;
+  width: 36px; height: 36px; border-radius: 50%; background: #fff;
+  display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+
+.pad { padding: 20px; }
+.m-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.m-title h3 { font-size: 21px; font-weight: 700; line-height: 1.4; }
+.m-title .p { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.m-title .p small { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.m-desc { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+
+.group { margin-top: 24px; }
+.group h4 { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
+.group h4 span { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.opts { margin-top: 6px; }
+
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 14px;
+}
+.opts .opt:last-child { border-bottom: 0; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.mark {
+  flex: none; width: 20px; height: 20px; border: 1.5px solid #B9B1A6; background: #fff;
+  display: grid; place-items: center;
+}
+.opt.radio .mark { border-radius: 50%; }
+.opt.check .mark { border-radius: 5px; }
+.opt input:checked + .mark { border-color: var(--brand); background: var(--brand); }
+.opt input:checked + .mark::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.opt.check input:checked + .mark::after { width: 5px; height: 9px; border-radius: 0; background: none; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.opt input:focus-visible + .mark { outline: 2px solid var(--brand); outline-offset: 2px; }
+.opt .nm { flex: 1; }
+.opt .pr { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.field label { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.field input {
+  width: 100%; height: 44px; border: 1px solid var(--line); background: #fff;
+  border-radius: var(--r-md); padding: 0 14px; font-size: 14px;
+}
+.field input:focus { outline: none; border-color: var(--brand); }
+.field + .field { margin-top: 14px; }
+
+.add-row { display: flex; align-items: center; gap: 14px; }
+.add-row .btn { flex: 1; justify-content: space-between; }
+
+/* ---------- Cart ---------- */
+.line { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.line:last-child { border-bottom: 0; }
+.line .info { flex: 1; min-width: 0; }
+.line h4 { font-size: 15px; font-weight: 600; }
+.line .det { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.line .tot { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.line .stepper { align-self: center; }
+
+.panel { margin-top: 20px; }
+.panel h4 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.sum { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.sum div { display: flex; justify-content: space-between; padding: 3px 0; color: var(--ink-2); }
+.sum .grand { color: var(--ink); font-size: 17px; font-weight: 700; padding-top: 10px; }
+.link-danger { color: var(--danger); font-size: 14px; font-weight: 500; }
+.stack { display: grid; gap: 8px; }
+
+.preview {
+  background: var(--fill); border-radius: var(--r-md); padding: 16px;
+  font-size: 14px; line-height: 1.8; white-space: pre-line;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  z-index: 70; max-width: calc(100% - 32px);
+  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px;
+  font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (min-width: 560px) {
+  .overlay { align-items: center; }
+  .sheet { border-radius: var(--r-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
-<header class="hero">
-  
-  <div class="hero-card"><div class="hero-in">
-    <div class="hero-top">
-      <img class="logo" src="logo.webp" alt="OSLO Cafe &amp; PlayStation">
-      <div><p class="kicker">menu</p><h1>OSLO Cafe &amp; PlayStation</h1><p class="line">كافيه ومطعم وبلايستيشن وسينما روم في دمنهور.</p></div>
+
+<div class="app">
+
+  <header class="top">
+    <h1 id="brandName"></h1>
+    <p class="sub" id="brandTagline"></p>
+    <p class="hours" id="brandHours"></p>
+
+    <div class="mode" role="radiogroup" aria-label="نوع الطلب">
+      <button id="modeTableBtn" role="radio" aria-checked="true" onclick="setOrderMode('table')">داخل الكافيه</button>
+      <button id="modeDeliveryBtn" role="radio" aria-checked="false" onclick="setOrderMode('delivery')">توصيل / تيك أواي</button>
     </div>
-    <div class="meta"><span>دمنهور — الشارع الجديد، خلف مغسلة بطيشة</span><span>بلايستيشن وسينما روم</span><span>توصيل ودليفري</span></div>
-    <a class="btn" href="https://wa.me/201001284351"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.8 2.1.8 2.6.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2z"/></svg> اطلب على واتساب</a>
-  </div></div>
-</header>
-<nav class="cats" aria-label="أقسام المنيو"><div class="cats-in">
-  <button class="chip on" data-i="*">الكل</button><button class="chip" data-i="1">عروض الافتتاح</button><button class="chip" data-i="2">المطعم</button><button class="chip" data-i="3">الكافيه</button><button class="chip" data-i="4">بلايستيشن وسينما</button>
-</div></nav>
-<main>
-    <section class="sect t0" id="s1"><header class="shead"><div class="eyebrow"><span class="num">٠١</span><span class="sep">·</span><span class="elab">عرض</span></div><h2>عروض الافتتاح</h2><p class="ssub">أسعار من بوسترات الصفحة</p></header><ul class="cards"><li class="card"><div class="ph"><img src="p/waffle.webp" alt="وافل + موهيتو أو سموذي" loading="lazy"><span class="tag">صورة توضيحية</span><span class="pb">٦٩<i>ج.م</i></span></div><div class="cbody"><span class="nm">وافل + موهيتو أو سموذي</span><span class="desc">عرض الصيف من صفحتهم</span></div></li><li class="card"><div class="ph"><img src="p/burger.webp" alt="دونات + برجر + سموذي" loading="lazy"><span class="tag">صورة توضيحية</span><span class="pb">٩٩<i>ج.م</i></span></div><div class="cbody"><span class="nm">دونات + برجر + سموذي</span><span class="desc">عرض الصيف من صفحتهم</span></div></li></ul><ul class="rows"><li class="row"><div class="rl"><span class="nm">٢ نسكافيه + ٢ باستا + ٢ سموذي</span><span class="desc">عرض الصيف من صفحتهم</span></div><span class="dots"></span><span class="price">١٩٩<i>ج.م</i></span></li><li class="row"><div class="rl"><span class="nm">دونات مجاناً مع أي مشروب</span><span class="desc">عرض من صفحتهم</span></div><span class="dots"></span><span class="price wa">السعر على واتساب</span></li></ul></section><section class="sect t2" id="s2"><header class="shead"><div class="eyebrow"><span class="num">٠٢</span><span class="sep">·</span><span class="elab">مطعم</span></div><h2>المطعم</h2><p class="ssub">أكل ومشروبات من مطبخ OSLO</p></header><ul class="cards"><li class="card"><div class="ph"><img src="p/pasta.webp" alt="باستا" loading="lazy"><span class="tag">صورة توضيحية</span></div><div class="cbody"><span class="nm">باستا</span><span class="desc">باستا بالصوص</span></div></li></ul><ul class="rows"><li class="row"><div class="rl"><span class="nm">برجر</span><span class="desc">برجر مع البطاطس</span></div><span class="dots"></span><span class="price wa">السعر على واتساب</span></li></ul></section><section class="sect t1" id="s3"><header class="shead"><div class="eyebrow"><span class="num">٠٣</span><span class="sep">·</span><span class="elab">كافيه</span></div><h2>الكافيه</h2><p class="ssub">قهوة ومشروبات باردة</p></header><ul class="cards"><li class="card"><div class="ph"><img src="p/lemon_mint.webp" alt="موهيتو" loading="lazy"><span class="tag">صورة توضيحية</span></div><div class="cbody"><span class="nm">موهيتو</span><span class="desc">نعناع وليمون</span></div></li><li class="card"><div class="ph"><img src="p/cappuccino.webp" alt="نسكافيه" loading="lazy"><span class="tag">صورة توضيحية</span></div><div class="cbody"><span class="nm">نسكافيه</span><span class="desc">نسكافيه بالحليب</span></div></li></ul><ul class="rows"><li class="row"><div class="rl"><span class="nm">سموذي</span><span class="desc">سموذي فواكه</span></div><span class="dots"></span><span class="price wa">السعر على واتساب</span></li></ul></section><section class="sect t3" id="s4"><header class="shead"><div class="eyebrow"><span class="num">٠٤</span><span class="sep">·</span><span class="elab">لعب</span></div><h2>بلايستيشن وسينما</h2><p class="ssub">غرف بلايستيشن وسينما روم</p></header><ul class="rows"><li class="row"><div class="rl"><span class="nm">بلايستيشن</span><span class="desc">غرفة بلايستيشن بالساعة</span></div><span class="dots"></span><span class="price wa">السعر على واتساب</span></li><li class="row"><div class="rl"><span class="nm">سينما روم</span><span class="desc">غرفة سينما للحجز</span></div><span class="dots"></span><span class="price wa">السعر على واتساب</span></li></ul></section>
-</main>
-<p class="draft">الأسعار المكتوبة دي أسعار عروض صفحة OSLO نفسها — سعر مبدئي، بيتأكد من الفرع. باقي الأصناف على واتساب.</p>
-<footer class="foot wrap"><b>OSLO Cafe &amp; PlayStation</b><span>دمنهور — الشارع الجديد، خلف مغسلة بطيشة</span><span>بلايستيشن وسينما روم</span><span>توصيل ودليفري</span><br>واتساب وتليفون: <a href="https://wa.me/201001284351">01001284351</a></footer>
-<div class="bar"><a href="https://wa.me/201001284351"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.8 2.1.8 2.6.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2z"/></svg> اطلب على واتساب</a></div>
+
+    <div id="tableSelectorBox" class="mode-extra">
+      <label for="tableNumberSelect">رقم الترابيزة</label>
+      <select id="tableNumberSelect" class="select" onchange="updateTableNumber(this.value)"></select>
+    </div>
+    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والأوردر بيوصل على واتساب الكافيه.</p>
+  </header>
+
+  <section id="noticeBox" class="offer" aria-label="ملاحظة" style="display:block">
+    <p class="offer-label" id="noticeLabel"></p>
+    <h2 id="noticeTitle"></h2>
+    <p class="price" id="noticeText" style="font-size:13px;color:var(--ink-2);line-height:1.6"></p>
+  </section>
+
+  <div class="sticky">
+    <div class="search">
+      <svg class="ico-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="ابحث في المنيو" oninput="handleSearch(this.value)" aria-label="بحث في المنيو">
+      <button id="clearSearchBtn" class="clear hidden" onclick="clearSearch()" aria-label="مسح البحث">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="categoryTabs" class="tabs" role="tablist" aria-label="الأقسام"></div>
+  </div>
+
+
+  <main>
+    <div class="list-head">
+      <h2 id="currentCategoryTitle">كل الأصناف</h2>
+      <span id="itemsCountLabel"></span>
+    </div>
+    <ul id="menuContainer" class="items"></ul>
+
+    <div id="emptyState" class="empty hidden">
+      <h3>مفيش نتائج</h3>
+      <p>جرّب كلمة تانية أو اختار قسم مختلف.</p>
+      <button class="btn btn-line btn-sm" onclick="resetFilters()">عرض كل المنيو</button>
+    </div>
+
+  
+
+
+  </main>
+
+  <footer class="foot">
+    <strong id="footerTitle"></strong>
+    <span id="footerLine"></span>
+    <p class="credit" id="footerCredit"></p>
+  </footer>
+
+  <div id="floatingCartBar" class="cartbar hidden">
+    <button onclick="openCartDrawer()">
+      <span><span class="count" id="cartBadgeCount">0</span>مراجعة الطلب</span>
+      <span><span id="cartBarTotal">0</span> ج.م</span>
+    </button>
+  </div>
+</div>
+
+<!-- Item sheet -->
+<div id="itemModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'itemModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalItemName">
+    <div class="sheet-scroll">
+      <div class="cover" id="modalCover"></div>
+      <div class="pad">
+        <div class="m-title">
+          <h3 id="modalItemName"></h3>
+          <div class="p"><span id="modalBasePrice"></span> <small>ج.م</small></div>
+        </div>
+        <p id="modalItemDesc" class="m-desc"></p>
+
+        <div id="modalSizesSection" class="group">
+          <h4>الحجم <span>اختيار واحد</span></h4>
+          <div class="opts" id="modalSizesContainer"></div>
+        </div>
+
+        <div id="modalAddonsSection" class="group">
+          <h4>إضافات <span>اختياري</span></h4>
+          <div class="opts" id="modalAddonsContainer"></div>
+        </div>
+
+        <div class="group field">
+          <label for="modalItemNote">ملاحظات على الصنف</label>
+          <input id="modalItemNote" type="text" placeholder="مثال: سكر زيادة، بدون ثلج">
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <div class="stepper">
+          <button class="round" onclick="changeModalQty(-1)" aria-label="تقليل الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <span class="n" id="modalQtyValue">1</span>
+          <button class="round fill" onclick="changeModalQty(1)" aria-label="زيادة الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <button class="btn btn-primary" onclick="confirmAddItemToCart()">
+          <span>أضف للسلة</span><span><span id="modalTotalBtnPrice">0</span> ج.م</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart sheet -->
+<div id="cartDrawer" class="overlay hidden" onclick="closeModalOnBackdrop(event,'cartDrawer')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="sheet-head">
+      <div>
+        <h3 id="cartTitle">مراجعة الطلب</h3>
+        <p id="cartOrderTypeSubtitle"></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="link-danger" onclick="clearCart()">مسح الكل</button>
+        <button class="round" onclick="closeCartDrawer()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+
+    <div class="sheet-scroll pad">
+      <div id="cartItemsList"></div>
+
+      <div class="panel">
+        <h4>بيانات الطلب</h4>
+        <div class="field">
+          <label for="customerNameInput">الاسم (اختياري)</label>
+          <input id="customerNameInput" type="text" placeholder="اكتب اسمك">
+        </div>
+        <div id="deliveryAddressBox" class="field hidden">
+          <label for="deliveryAddressInput">العنوان ورقم الموبايل</label>
+          <input id="deliveryAddressInput" type="text" placeholder="العنوان بالتفصيل ورقم للتواصل">
+        </div>
+        <div class="field">
+          <label for="generalOrderNote">ملاحظات على الطلب (اختياري)</label>
+          <input id="generalOrderNote" type="text" placeholder="مثال: استعجال الطلب">
+        </div>
+      </div>
+
+      <div class="sum">
+        <div><span>المجموع</span><span><span id="summarySubtotal">0</span> ج.م</span></div>
+        <div><span>الخدمة والضريبة</span><span>مشمولة</span></div>
+        <div class="grand"><span>الإجمالي</span><span><span id="summaryGrandTotal">0</span> ج.م</span></div>
+      </div>
+    </div>
+
+    <div class="sheet-foot stack">
+      <button class="btn btn-wa btn-block" onclick="submitOrderToWhatsApp(false)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>إرسال الطلب على واتساب</span>
+      </button>
+      <button class="btn btn-line btn-block" onclick="submitOrderToWhatsApp(true)">معاينة الرسالة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message preview -->
+<div id="previewModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'previewModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="sheet-head">
+      <h3 id="previewTitle">معاينة الرسالة</h3>
+      <button class="round" onclick="closePreview()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-scroll pad">
+      <div class="preview" id="whatsappMessagePreviewText"></div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <button class="btn btn-line" style="flex:none" onclick="copyPreviewMessage()">نسخ</button>
+        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()">فتح واتساب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toastNotification" class="toast hidden" role="status"><span id="toastText"></span></div>
+
 <script>
-(function(){
-  var chips=[].slice.call(document.querySelectorAll('.chip')),
-      secs=[].slice.call(document.querySelectorAll('.sect'));
-  chips.forEach(function(c){
-    c.addEventListener('click',function(){
-      chips.forEach(function(x){x.classList.remove('on')}); c.classList.add('on');
-      var k=c.getAttribute('data-i');
-      secs.forEach(function(s,i){ s.style.display=(k==='*'||String(i+1)===k)?'':'none'; });
-      window.scrollTo({top:0,behavior:'smooth'});
-    });
+/* =========================================================================
+   قالب منيو أوردر — عدّل SITE والمنيو بس، والباقي بيشتغل لوحده.
+   السطور اللي لازم تتغير لكل مطعم:
+     1) SITE: الاسم، الوصف، المواعيد، رقم الواتساب (دولي بدون +)، ملاحظة الأسعار، الفوتر.
+     2) MENU_ITEMS: الأصناف (name / category / price / desc / image / sizes / addons).
+     3) CATEGORIES: الأقسام.
+   رقم واتساب فاضي = زرار الإرسال بيقف ويقول إن الرقم مش متظبط (مافيش أوردر بيروح لمكان غلط).
+   ========================================================================= */
+
+const SITE = {
+  "brand": "OSLO Cafe & PlayStation",
+  "tagline": "كافيه ومطعم وبلايستيشن وسينما روم — دمنهور، الشارع الجديد",
+  "hours": "كل يوم · توصيل ودليفري · الأوردر بيوصل على واتساب",
+  "whatsapp": "201001284351",
+  "currency": "ج.م",
+  "tables": [
+    "ترابيزة 1",
+    "ترابيزة 2",
+    "ترابيزة 3",
+    "ترابيزة 4",
+    "ترابيزة VIP"
+  ],
+  "delivery": true,
+  "notice": {
+    "label": "ملاحظة",
+    "title": "الأسعار دي تقديرية للعرض",
+    "text": "عروض الافتتاح المكتوبة من بوستر الصفحة نفسه، وباقي الأسعار تقديرية للعرض. الأسعار بتتأكد من الكافيه على واتساب 01001284351. الصفحة دي مش تابعة للكافيه."
+  },
+  "footer": {
+    "title": "OSLO Cafe & PlayStation",
+    "line": "OSLO Cafe & PlayStation — دمنهور، الشارع الجديد خلف مغسلة بطيشة. الطلب على واتساب 01001284351.",
+    "credit": "الأسعار المعروضة تقديرية للعرض. الصفحة دي مش تابعة للكافيه."
+  }
+};
+
+const CAFE_WHATSAPP_NUMBER = SITE.whatsapp;
+const CAFE_NAME = SITE.brand;
+
+const CATEGORIES = [
+  { id: 'all', name: 'الكل' },
+  { id: 'popular', name: 'الأكثر طلباً' },
+  { id: "c1", name: "عروض الافتتاح" },
+  { id: "c2", name: "المطعم" },
+  { id: "c3", name: "الكافيه" },
+  { id: "c4", name: "بلايستيشن وسينما" }
+];
+
+const MENU_ITEMS = [
+  {"id": 1, "name": "وافل + موهيتو أو سموذي", "category": "c1", "popular": true, "badge": "الأكثر طلباً", "price": 69, "desc": "عرض الصيف من صفحتهم", "image": "p/waffle.webp", "hasSizes": false, "sizes": [], "addons": [{"name": "جبنة زيادة", "price": 10}, {"name": "صوص زيادة", "price": 5}]},
+  {"id": 2, "name": "دونات + برجر + سموذي", "category": "c1", "popular": true, "badge": "الأكثر طلباً", "price": 99, "desc": "عرض الصيف من صفحتهم", "image": "p/burger.webp", "hasSizes": false, "sizes": [], "addons": [{"name": "جبنة زيادة", "price": 10}, {"name": "صوص زيادة", "price": 5}]},
+  {"id": 3, "name": "٢ نسكافيه + ٢ باستا + ٢ سموذي", "category": "c1", "popular": true, "badge": "الأكثر طلباً", "price": 199, "desc": "عرض الصيف من صفحتهم", "image": "p/nescafe.webp", "hasSizes": false, "sizes": [], "addons": [{"name": "جبنة زيادة", "price": 10}, {"name": "صوص زيادة", "price": 5}]},
+  {"id": 5, "name": "باستا", "category": "c2", "popular": false, "badge": "", "price": 110, "desc": "باستا بالصوص", "image": "p/pasta.webp", "hasSizes": false, "sizes": [], "addons": [{"name": "جبنة زيادة", "price": 10}, {"name": "صوص زيادة", "price": 5}]},
+  {"id": 6, "name": "برجر", "category": "c2", "popular": false, "badge": "", "price": 30, "desc": "برجر مع البطاطس", "image": "p/fries.webp", "hasSizes": false, "sizes": [], "addons": [{"name": "جبنة زيادة", "price": 10}, {"name": "صوص زيادة", "price": 5}]},
+  {"id": 7, "name": "موهيتو", "category": "c3", "popular": false, "badge": "", "price": 35, "desc": "نعناع وليمون", "image": "p/lemon_mint.webp", "hasSizes": true, "sizes": [{"name": "وسط", "extraPrice": 0}, {"name": "كبير", "extraPrice": 10}], "addons": [{"name": "شوت إسبريسو إضافي", "price": 15}, {"name": "كريمة", "price": 10}]},
+  {"id": 8, "name": "نسكافيه", "category": "c3", "popular": false, "badge": "", "price": 35, "desc": "نسكافيه بالحليب", "image": "p/cappuccino.webp", "hasSizes": true, "sizes": [{"name": "وسط", "extraPrice": 0}, {"name": "كبير", "extraPrice": 10}], "addons": [{"name": "شوت إسبريسو إضافي", "price": 15}, {"name": "كريمة", "price": 10}]},
+  {"id": 9, "name": "سموذي", "category": "c3", "popular": false, "badge": "", "price": 45, "desc": "سموذي فواكه", "image": "p/smoothie.webp", "hasSizes": true, "sizes": [{"name": "وسط", "extraPrice": 0}, {"name": "كبير", "extraPrice": 10}], "addons": [{"name": "شوت إسبريسو إضافي", "price": 15}, {"name": "كريمة", "price": 10}]},
+  {"id": 10, "name": "بلايستيشن", "category": "c4", "popular": false, "badge": "", "price": 45, "desc": "غرفة بلايستيشن بالساعة", "image": "p/iced_coffee.webp", "hasSizes": false, "sizes": [], "addons": [{"name": "جبنة زيادة", "price": 10}, {"name": "صوص زيادة", "price": 5}]},
+  {"id": 11, "name": "سينما روم", "category": "c4", "popular": false, "badge": "", "price": 60, "desc": "غرفة سينما للحجز", "image": "p/cafe_interior.webp", "hasSizes": false, "sizes": [], "addons": [{"name": "جبنة زيادة", "price": 10}, {"name": "صوص زيادة", "price": 5}]}
+];
+
+const COMBO = { key: 'none', id: 0, name: '', price: 0 };
+
+const state = {
+  selectedCategory: 'all', searchQuery: '', orderMode: 'table', tableNumber: 'ترابيزة 3',
+  cart: [], activeModalItem: null, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1
+};
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Number(n).toLocaleString('en-US');
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON_PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_MINUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+
+
+/* ---------- تعبئة الصفحة من SITE ---------- */
+function renderSite() {
+  document.title = SITE.brand + ' — اطلب من الموبايل';
+  $('brandName').textContent = SITE.brand;
+  $('brandTagline').textContent = SITE.tagline;
+  $('brandHours').textContent = SITE.hours;
+
+  $('tableNumberSelect').innerHTML = (SITE.tables || []).map((t, i) =>
+    `<option${i === 0 ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  state.tableNumber = (SITE.tables && SITE.tables[0]) || '';
+
+  const n = SITE.notice || {};
+  const showNotice = !!(n.title || n.text);
+  $('noticeBox').classList.toggle('hidden', !showNotice);
+  $('noticeLabel').textContent = n.label || '';
+  $('noticeTitle').textContent = n.title || '';
+  $('noticeText').textContent = n.text || '';
+
+  const f = SITE.footer || {};
+  $('footerTitle').textContent = f.title || SITE.brand;
+  $('footerLine').textContent = f.line || '';
+  $('footerCredit').textContent = f.credit || '';
+  $('footerCredit').classList.toggle('hidden', !f.credit);
+
+  if (!SITE.delivery) {
+    $('modeDeliveryBtn').classList.add('hidden');
+    $('modeTableBtn').style.gridColumn = 'span 2';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', renderSite);
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderCategories(); renderMenu(); updateCartUI();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  ['previewModal', 'cartDrawer', 'itemModal'].some(id => {
+    if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); syncLock(); return true; }
   });
-})();
+});
+
+function syncLock() {
+  const open = ['itemModal', 'cartDrawer', 'previewModal'].some(id => !$(id).classList.contains('hidden'));
+  document.documentElement.classList.toggle('lock', open);
+}
+
+/* ---------- order mode ---------- */
+function setOrderMode(mode) {
+  state.orderMode = mode;
+  const isTable = mode === 'table';
+  $('modeTableBtn').setAttribute('aria-checked', isTable);
+  $('modeDeliveryBtn').setAttribute('aria-checked', !isTable);
+  $('tableSelectorBox').classList.toggle('hidden', !isTable);
+  $('deliveryHintBox').classList.toggle('hidden', isTable);
+}
+function updateTableNumber(val) { state.tableNumber = val; showToast(`تم اختيار ${val}`); }
+
+/* ---------- categories / search ---------- */
+function renderCategories() {
+  $('categoryTabs').innerHTML = CATEGORIES.map(c =>
+    `<button class="tab" role="tab" aria-selected="${state.selectedCategory === c.id}" onclick="selectCategory('${c.id}')">${c.name}</button>`
+  ).join('');
+}
+function selectCategory(id) { state.selectedCategory = id; renderCategories(); renderMenu(); }
+function handleSearch(val) {
+  state.searchQuery = val.trim();
+  $('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+  renderMenu();
+}
+function clearSearch() { $('searchInput').value = ''; handleSearch(''); }
+function resetFilters() { clearSearch(); selectCategory('all'); }
+
+/* ---------- menu ---------- */
+function renderMenu() {
+  const filtered = MENU_ITEMS.filter(item => {
+    const inCat = state.selectedCategory === 'all' ? true
+      : state.selectedCategory === 'popular' ? item.popular
+      : item.category === state.selectedCategory;
+    const q = state.searchQuery;
+    return inCat && (!q || item.name.includes(q) || item.desc.includes(q));
+  });
+
+  const cat = CATEGORIES.find(c => c.id === state.selectedCategory);
+  $('currentCategoryTitle').textContent = state.searchQuery ? `نتائج البحث عن "${state.searchQuery}"` : (cat ? cat.name : 'كل الأصناف');
+  $('itemsCountLabel').textContent = `${filtered.length} صنف`;
+
+  const empty = filtered.length === 0;
+  $('emptyState').classList.toggle('hidden', !empty);
+  $('menuContainer').innerHTML = empty ? '' : filtered.map(item => {
+    const qty = state.cart.filter(c => c.itemId === item.id).reduce((s, c) => s + c.qty, 0);
+    const control = qty > 0
+      ? `<div class="stepper">
+           <button class="round" onclick="quickDecreaseItem(${item.id})" aria-label="تقليل">${ICON_MINUS}</button>
+           <span class="n">${qty}</span>
+           <button class="round fill" onclick="openItemModal(${item.id})" aria-label="زيادة">${ICON_PLUS}</button>
+         </div>`
+      : `<button class="round fill" onclick="quickAddSimple(${item.id})" aria-label="أضف ${esc(item.name)}">${ICON_PLUS}</button>`;
+    return `
+      <li class="item">
+        <div class="item-body">
+          <button class="item-name" onclick="openItemModal(${item.id})">${esc(item.name)}</button>
+          ${item.badge ? `<span class="item-tag">${esc(item.badge)}</span>` : ''}
+          <p class="item-desc">${esc(item.desc)}</p>
+          <div class="item-foot">
+            <span class="item-price">${fmt(item.price)}<small>ج.م</small></span>
+            ${control}
+          </div>
+        </div>
+        <button class="thumb" onclick="openItemModal(${item.id})" aria-label="تفاصيل ${esc(item.name)}" tabindex="-1">
+          <img src="${item.image}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(item.name).charAt(0)}'))">
+        </button>
+      </li>`;
+  }).join('');
+}
+
+function addToCart(entry) {
+  const i = state.cart.findIndex(c => c.cartKey === entry.cartKey);
+  if (i > -1) state.cart[i].qty += entry.qty; else state.cart.push(entry);
+}
+function refresh() { renderMenu(); updateCartUI(); }
+
+function quickAddCombo() {
+  addToCart({ cartKey: COMBO.key, itemId: COMBO.id, name: COMBO.name, unitPrice: COMBO.price, qty: 1, sizeName: '', addonsNames: [], note: '' });
+  refresh(); showToast('تمت إضافة عرض اليوم');
+}
+function quickAddSimple(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  const size = item.hasSizes && item.sizes.length ? item.sizes[0] : null;
+  const sizeName = size ? size.name : '';
+  addToCart({ cartKey: `${item.id}_${sizeName}__`, itemId: item.id, name: item.name,
+    unitPrice: item.price + (size ? size.extraPrice : 0), qty: 1, sizeName, addonsNames: [], note: '' });
+  refresh(); showToast(`تمت إضافة ${item.name}`);
+}
+function quickDecreaseItem(itemId) {
+  for (let i = state.cart.length - 1; i >= 0; i--) {
+    if (state.cart[i].itemId === itemId) {
+      if (state.cart[i].qty > 1) state.cart[i].qty -= 1; else state.cart.splice(i, 1);
+      break;
+    }
+  }
+  refresh();
+}
+
+/* ---------- item sheet ---------- */
+function openItemModal(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  Object.assign(state, { activeModalItem: item, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1 });
+
+  $('modalCover').innerHTML = `
+    <img src="${item.image}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'${esc(item.name).charAt(0)}'}))">
+    <button class="close" onclick="closeItemModal()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+
+  $('modalItemName').textContent = item.name;
+  $('modalItemDesc').textContent = item.desc;
+  $('modalBasePrice').textContent = fmt(item.price);
+  $('modalItemNote').value = '';
+  $('modalQtyValue').textContent = '1';
+
+  const hasSizes = item.hasSizes && item.sizes.length > 0;
+  $('modalSizesSection').classList.toggle('hidden', !hasSizes);
+  if (hasSizes) renderModalSizes();
+
+  const hasAddons = item.addons && item.addons.length > 0;
+  $('modalAddonsSection').classList.toggle('hidden', !hasAddons);
+  if (hasAddons) renderModalAddons();
+
+  updateModalButtonPrice();
+  $('itemModal').classList.remove('hidden'); syncLock();
+}
+
+function priceLabel(n, zeroText) {
+  if (n === 0) return zeroText;
+  return n > 0 ? `+${fmt(n)} ج.م` : `−${fmt(Math.abs(n))} ج.م`;
+}
+function renderModalSizes() {
+  const item = state.activeModalItem;
+  $('modalSizesContainer').innerHTML = item.sizes.map((s, i) => `
+    <label class="opt radio">
+      <input type="radio" name="size" ${i === state.modalSelectedSizeIndex ? 'checked' : ''} onchange="selectModalSize(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(s.name)}</span>
+      <span class="pr">${priceLabel(s.extraPrice, '')}</span>
+    </label>`).join('');
+}
+function selectModalSize(i) { state.modalSelectedSizeIndex = i; updateModalButtonPrice(); }
+
+function renderModalAddons() {
+  const item = state.activeModalItem;
+  $('modalAddonsContainer').innerHTML = item.addons.map((a, i) => `
+    <label class="opt check">
+      <input type="checkbox" onchange="toggleModalAddon(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(a.name)}</span>
+      <span class="pr">${priceLabel(a.price, 'مجاناً')}</span>
+    </label>`).join('');
+}
+function toggleModalAddon(i) {
+  const p = state.modalSelectedAddons.indexOf(i);
+  if (p > -1) state.modalSelectedAddons.splice(p, 1); else state.modalSelectedAddons.push(i);
+  updateModalButtonPrice();
+}
+function changeModalQty(d) {
+  state.modalQty = Math.max(1, state.modalQty + d);
+  $('modalQtyValue').textContent = state.modalQty;
+  updateModalButtonPrice();
+}
+function calculateModalUnitPrice() {
+  const item = state.activeModalItem; if (!item) return 0;
+  let unit = item.price;
+  if (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) unit += item.sizes[state.modalSelectedSizeIndex].extraPrice;
+  state.modalSelectedAddons.forEach(i => { if (item.addons[i]) unit += item.addons[i].price; });
+  return unit;
+}
+function updateModalButtonPrice() { $('modalTotalBtnPrice').textContent = fmt(calculateModalUnitPrice() * state.modalQty); }
+
+function confirmAddItemToCart() {
+  const item = state.activeModalItem; if (!item) return;
+  const sizeName = (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) ? item.sizes[state.modalSelectedSizeIndex].name : '';
+  const addonsNames = state.modalSelectedAddons.map(i => item.addons[i].name);
+  const note = $('modalItemNote').value.trim();
+  addToCart({ cartKey: `${item.id}_${sizeName}_${addonsNames.join(',')}_${note}`, itemId: item.id, name: item.name,
+    unitPrice: calculateModalUnitPrice(), qty: state.modalQty, sizeName, addonsNames, note });
+  const q = state.modalQty;
+  closeItemModal(); refresh();
+  showToast(`تمت إضافة ${q} × ${item.name}`);
+}
+function closeItemModal() { $('itemModal').classList.add('hidden'); syncLock(); }
+
+/* ---------- cart ---------- */
+function updateCartUI() {
+  const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+  const total = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  $('floatingCartBar').classList.toggle('hidden', qty === 0);
+  $('cartBadgeCount').textContent = qty;
+  $('cartBarTotal').textContent = fmt(total);
+}
+function openCartDrawer() {
+  if (!state.cart.length) return;
+  const isTable = state.orderMode === 'table';
+  $('cartOrderTypeSubtitle').textContent = isTable ? `داخل الكافيه، ${state.tableNumber}` : 'توصيل / تيك أواي';
+  $('deliveryAddressBox').classList.toggle('hidden', isTable);
+  renderCartItems();
+  $('cartDrawer').classList.remove('hidden'); syncLock();
+}
+function closeCartDrawer() { $('cartDrawer').classList.add('hidden'); syncLock(); }
+
+function renderCartItems() {
+  let subtotal = 0;
+  $('cartItemsList').innerHTML = state.cart.map((it, idx) => {
+    const t = it.unitPrice * it.qty; subtotal += t;
+    const det = [];
+    if (it.sizeName) det.push(`الحجم: ${esc(it.sizeName)}`);
+    if (it.addonsNames.length) det.push(`إضافات: ${it.addonsNames.map(esc).join('، ')}`);
+    if (it.note) det.push(`ملاحظة: ${esc(it.note)}`);
+    return `
+      <div class="line">
+        <div class="info">
+          <h4>${esc(it.name)}</h4>
+          ${det.length ? `<p class="det">${det.join(' | ')}</p>` : ''}
+          <p class="tot">${fmt(t)} ج.م</p>
+        </div>
+        <div class="stepper">
+          <button class="round" onclick="updateCartItemQty(${idx},-1)" aria-label="تقليل">${ICON_MINUS}</button>
+          <span class="n">${it.qty}</span>
+          <button class="round fill" onclick="updateCartItemQty(${idx},1)" aria-label="زيادة">${ICON_PLUS}</button>
+        </div>
+      </div>`;
+  }).join('');
+  $('summarySubtotal').textContent = fmt(subtotal);
+  $('summaryGrandTotal').textContent = fmt(subtotal);
+}
+function updateCartItemQty(i, d) {
+  state.cart[i].qty += d;
+  if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
+  refresh();
+  if (!state.cart.length) closeCartDrawer(); else renderCartItems();
+}
+function clearCart() { state.cart = []; refresh(); closeCartDrawer(); showToast('تم مسح السلة'); }
+
+/* ---------- WhatsApp ---------- */
+function buildWhatsAppMessage() {
+  const name = $('customerNameInput').value.trim();
+  const address = $('deliveryAddressInput').value.trim();
+  const note = $('generalOrderNote').value.trim();
+  const sep = '----------------';
+  let total = 0;
+  const L = [`*طلب جديد - ${CAFE_NAME}*`, sep];
+
+  if (state.orderMode === 'table') {
+    L.push(`نوع الطلب: داخل الكافيه (${state.tableNumber})`);
+  } else {
+    L.push('نوع الطلب: توصيل / تيك أواي');
+    if (address) L.push(`العنوان / الموبايل: ${address}`);
+  }
+  if (name) L.push(`الاسم: ${name}`);
+  L.push(sep, '*الأصناف:*');
+
+  state.cart.forEach((it, i) => {
+    const t = it.unitPrice * it.qty; total += t;
+    let s = `${i + 1}. ${it.name} (×${it.qty}) - ${fmt(t)} ج.م`;
+    if (it.sizeName) s += `\n   الحجم: ${it.sizeName}`;
+    if (it.addonsNames.length) s += `\n   إضافات: ${it.addonsNames.join('، ')}`;
+    if (it.note) s += `\n   ملاحظة: ${it.note}`;
+    L.push(s);
+  });
+
+  L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
+  if (SITE.notice && SITE.notice.title) L.push('', 'ملاحظة: ' + SITE.notice.title + '.');
+  if (note) L.push(`ملاحظات: ${note}`);
+  return L.join('\n');
+}
+
+let lastGeneratedWhatsAppUrl = '';
+function submitOrderToWhatsApp(previewOnly) {
+  if (!CAFE_WHATSAPP_NUMBER) { showToast('رقم واتساب المطعم مش متظبط في الصفحة'); return; }
+  if (!previewOnly && state.orderMode === 'delivery' && !$('deliveryAddressInput').value.trim()) {
+    showToast('اكتب عنوان التوصيل أو رقم الموبايل');
+    $('deliveryAddressInput').focus();
+    return;
+  }
+  const msg = buildWhatsAppMessage();
+  lastGeneratedWhatsAppUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  if (previewOnly) {
+    $('whatsappMessagePreviewText').textContent = msg;
+    $('previewModal').classList.remove('hidden'); syncLock();
+  } else {
+    window.open(lastGeneratedWhatsAppUrl, '_blank');
+  }
+}
+function openRealWhatsApp() { if (lastGeneratedWhatsAppUrl) window.open(lastGeneratedWhatsAppUrl, '_blank'); }
+function closePreview() { $('previewModal').classList.add('hidden'); syncLock(); }
+function copyPreviewMessage() {
+  const text = $('whatsappMessagePreviewText').textContent;
+  const done = () => showToast('تم نسخ الطلب');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallbackCopy);
+  } else { fallbackCopy(); }
+  function fallbackCopy() {
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+  }
+}
+
+function closeModalOnBackdrop(e, id) {
+  if (e.target.id === id) { $(id).classList.add('hidden'); syncLock(); }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  $('toastText').textContent = msg;
+  $('toastNotification').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toastNotification').classList.add('hidden'), 2200);
+}
 </script>
 </body>
 </html>
